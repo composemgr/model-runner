@@ -1,0 +1,46 @@
+# nginx proxy address - http://172.17.0.1:64258
+
+name: model-runner
+x-logging: &default-logging
+  options:
+    max-size: '5m'
+    max-file: '1'
+  driver: json-file
+
+services:
+  app:
+    image: docker/model-runner:latest
+    container_name: model-runner-app
+    domainname: ${BASE_DOMAIN_NAME:-example.com}
+    hostname: ${BASE_HOST_NAME:-$HOSTNAME}
+    restart: always
+    pull_policy: always
+    logging: *default-logging
+    environment:
+      TZ: ${TZ:-America/New_York}
+      CONTAINER_NAME: model-runner-app
+      HOSTNAME: ${BASE_HOST_NAME:-$HOSTNAME}
+      MODELS_PATH: /models
+      MODEL_RUNNER_PORT: 8080
+      LLAMA_ARG_HOST: 0.0.0.0
+      DISABLE_METRICS: ${MODEL_RUNNER_DISABLE_METRICS:-0}
+      NGC_API_KEY: ${NGC_API_KEY:-}
+      LOCAL_NIM_CACHE: /cache/nim
+    ports:
+      - '172.17.0.1:64258:8080'
+    volumes:
+      - './volumes/data/models:/models:z'
+      - './volumes/cache/nim:/cache/nim:z'
+    shm_size: '16gb'
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:8080/']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - model-runner
+
+networks:
+  model-runner:
+    name: model-runner
+    external: false
