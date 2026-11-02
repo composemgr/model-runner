@@ -28,6 +28,7 @@ services:
       LOCAL_NIM_CACHE: /cache/nim
     ports:
       - '172.17.0.1:64258:8080'
+      - '12434:12434'
     volumes:
       - './volumes/data/models:/models:z'
       - './volumes/cache/nim:/cache/nim:z'

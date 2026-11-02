@@ -110,6 +110,8 @@ docker exec model-runner-app /app/model-runner pull ai/smollm2
 
 A Prometheus exporter is served on `/metrics` unless `DISABLE_METRICS` is set.
 
+Non-HTTP protocol ports are published identically in all three compose variants, because they cannot be proxied over HTTP: `12434` (model API).
+
 ## 📂 Volumes
 
 - `./volumes/data/models` - Downloaded model weights

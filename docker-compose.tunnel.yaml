@@ -24,6 +24,8 @@ services:
       DISABLE_METRICS: ${MODEL_RUNNER_DISABLE_METRICS:-0}
       NGC_API_KEY: ${NGC_API_KEY:-}
       LOCAL_NIM_CACHE: /cache/nim
+    ports:
+      - '12434:12434'
     volumes:
       - './volumes/data/models:/models:z'
       - './volumes/cache/nim:/cache/nim:z'
